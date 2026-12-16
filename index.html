@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>EPFO APFC 2026 — Study Tracker, MD/PDF Reader & 120-Q Mock</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EEPFO%3C/text%3E%3C/svg%3E" />
+
+  <!-- Markdown, Sanitizer, KaTeX & PDF.js (CDNs with graceful fallbacks in app.js) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">APFC ’26</span>
+        <div class="brand-text">
+          <h1>UPSC EPFO 2026 War Room</h1>
+          <span class="brand-sub" id="exam-countdown-mini">Exam: 20 Dec 2026</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main sections">
+        <button class="nav-btn active" data-tab="tracker">Tracker</button>
+        <button class="nav-btn" data-tab="reader">MD Reader</button>
+        <button class="nav-btn" data-tab="pdf">PDF Reader</button>
+        <button class="nav-btn" data-tab="mock">120-Q Mock</button>
+        <button class="nav-btn" data-tab="cram">Search &amp; Cram</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" title="Switch Theme (Dark / Light / Sepia)" aria-label="Switch Theme">🌓</button>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: TRACKER ==================== -->
+      <section id="tab-tracker" class="tab-panel active">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="hero-top">
+              <div>
+                <span class="pill pill-accent">Advt. No. 52/2026 · 80 Vacancies</span>
+                <h2>Exam Countdown &amp; Readiness</h2>
+              </div>
+              <div class="countdown-box" id="countdown-box">
+                <div class="cd-unit"><span id="cd-days">--</span><small>Days</small></div>
+                <div class="cd-unit"><span id="cd-hours">--</span><small>Hrs</small></div>
+                <div class="cd-unit"><span id="cd-mins">--</span><small>Min</small></div>
+              </div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-label">4-Day Sprint</span>
+                <strong id="stat-tasks">0 / 0</strong>
+                <div class="progress-bar"><div class="progress-fill" id="bar-tasks"></div></div>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Guides Read</span>
+                <strong id="stat-guides">0 / 6</strong>
+                <div class="progress-bar"><div class="progress-fill" id="bar-guides"></div></div>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Mock Score</span>
+                <strong id="stat-mock">-- / 300</strong>
+                <div class="progress-bar"><div class="progress-fill" id="bar-mock"></div></div>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <button class="btn btn-primary" data-jump-tab="reader" data-doc="study-pack/01-LABOUR-CODES-EPFO-2026-CRAM.md">Open Labour Codes Cram</button>
+              <button class="btn btn-secondary" data-jump-tab="mock">Start 120-Q Predicted Mock</button>
+              <button class="btn btn-ghost" id="export-progress-btn">Export Backup</button>
+              <label class="btn btn-ghost file-label">Import Backup<input type="file" id="import-progress-input" accept="application/json" hidden /></label>
+            </div>
+          </div>
+
+          <!-- High-Probability Alert Strip -->
+          <div class="card alert-card">
+            <h3>🔥 2026 Committee Bullseye</h3>
+            <ul class="bullet-tight">
+              <li><strong>Sept 17, 2026:</strong> EPFO wage ceiling ₹15k → <strong>₹25,000/mo</strong> (`S.O. 5109(E)`).</li>
+              <li><strong>Nov 21, 2025:</strong> All <strong>4 Labour Codes</strong> in force (29 Acts subsumed; Head vii updated!).</li>
+              <li><strong>June 29, 2026:</strong> <strong>VISHWAS 2026</strong> (Sec 14B/128) &amp; <strong>AMNESTY 2026</strong>.</li>
+              <li><strong>OSHWC Sec 32 / SS Sec 125:</strong> Leave cut 240→<strong>180d</strong>; Inquiry limit <strong>5 yrs</strong>; FTE Gratuity <strong>1 yr</strong>.</li>
+              <li><strong>Budget / 16th FC / RBI:</strong> FD <strong>4.3%</strong>; 16th FC <strong>10% GDP contrib</strong>; Repo <strong>6.00%</strong>; 100% Insurance FDI.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 9 Official Appendix-I Heads Mastery -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Official 9-Head Syllabus Mastery (Tap status to cycle)</h3>
+            <span class="muted">Target safe score: 185–205 / 300</span>
+          </div>
+          <div id="syllabus-heads-grid" class="heads-grid"></div>
+        </div>
+
+        <!-- 4-Day Sprint Checklist -->
+        <div class="card">
+          <div class="card-header">
+            <h3>4-Day Battle Checklist (Dec 16 → Dec 20)</h3>
+            <button class="btn btn-ghost btn-sm" id="add-task-btn">+ Add Task</button>
+          </div>
+          <div id="sprint-checklist" class="checklist-groups"></div>
+        </div>
+
+        <!-- Personal Revision Scratchpad -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Last-Minute Mistake &amp; Formula Scratchpad</h3>
+            <span class="muted" id="notes-saved-badge">Auto-saved locally</span>
+          </div>
+          <textarea id="personal-notes" class="notes-area" rows="5" placeholder="Jot weak thresholds, missed mock concepts, or exam-morning reminders here..."></textarea>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MD READER ==================== -->
+      <section id="tab-reader" class="tab-panel">
+        <div class="reader-toolbar card">
+          <div class="doc-pills" id="md-doc-pills"></div>
+          <div class="toolbar-controls">
+            <button class="btn btn-ghost btn-sm" id="toc-toggle-btn">☰ Contents</button>
+            <button class="btn btn-ghost btn-sm" id="font-dec-btn" title="Smaller text">A-</button>
+            <button class="btn btn-ghost btn-sm" id="font-inc-btn" title="Larger text">A+</button>
+            <button class="btn btn-secondary btn-sm" id="mark-read-btn">Mark Completed</button>
+          </div>
+          <div class="in-doc-search">
+            <input type="search" id="md-filter-input" placeholder="Highlight term in this guide (e.g., 159.80, VISHWAS, AS-1)..." />
+            <span id="md-match-count" class="muted"></span>
+          </div>
+        </div>
+
+        <div class="reader-layout">
+          <aside id="md-toc-drawer" class="toc-drawer card">
+            <div class="toc-head">
+              <strong>Sections</strong>
+              <button class="icon-btn" id="toc-close-btn" aria-label="Close TOC">✕</button>
+            </div>
+            <nav id="md-toc-list" class="toc-list"></nav>
+          </aside>
+
+          <article class="card md-article-wrap">
+            <div class="read-progress-track"><div id="md-read-progress" class="read-progress-bar"></div></div>
+            <div id="md-content" class="markdown-body">Loading study guide...</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PDF READER ==================== -->
+      <section id="tab-pdf" class="tab-panel">
+        <div class="card pdf-toolbar">
+          <div class="doc-pills" id="pdf-doc-pills"></div>
+          <div class="pdf-controls-row">
+            <div class="pdf-nav-group">
+              <button class="btn btn-secondary btn-sm" id="pdf-prev">◀ Prev</button>
+              <span class="pdf-page-indicator">
+                Page <input type="number" id="pdf-page-num" min="1" value="1" /> / <span id="pdf-page-count">--</span>
+              </span>
+              <button class="btn btn-secondary btn-sm" id="pdf-next">Next ▶</button>
+            </div>
+            <div class="pdf-zoom-group">
+              <button class="btn btn-ghost btn-sm" id="pdf-zoom-out">−</button>
+              <button class="btn btn-ghost btn-sm" id="pdf-zoom-fit">Fit</button>
+              <button class="btn btn-ghost btn-sm" id="pdf-zoom-in">+</button>
+              <a id="pdf-raw-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">Open / Download</a>
+            </div>
+          </div>
+          <div class="pdf-pyq-bar">
+            <label class="checkbox-inline"><input type="checkbox" id="pdf-solved-check" /> Mark this PDF solved</label>
+            <div class="mini-timer">
+              <span id="pyq-timer-display">00:00</span>
+              <button class="btn btn-ghost btn-sm" id="pyq-timer-toggle">Start Timer</button>
+              <button class="btn btn-ghost btn-sm" id="pyq-timer-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pdf-stage" id="pdf-stage">
+          <div id="pdf-status" class="muted">Select a PDF to render inline.</div>
+          <div id="pdf-canvas-wrap" class="pdf-canvas-wrap">
+            <canvas id="pdf-canvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 120-Q INTERACTIVE MOCK ==================== -->
+      <section id="tab-mock" class="tab-panel">
+        <div class="card mock-header">
+          <div class="mock-top-row">
+            <div>
+              <h2>2026 Committee-Modeled Mock (120 Qs · 300 Marks)</h2>
+              <p class="muted">+2.5 correct · −0.833 wrong (1/3rd penalty) · 0 unattempted</p>
+            </div>
+            <div class="mock-controls">
+              <select id="mock-mode-select" aria-label="Mock Mode">
+                <option value="practice">Practice Mode (Instant Reveal)</option>
+                <option value="exam">Exam Mode (2-Hr Timer &amp; Submit)</option>
+              </select>
+              <select id="mock-block-filter" aria-label="Filter Block">
+                <option value="all">All 120 Questions</option>
+                <option value="english">Q1–20: General English</option>
+                <option value="history">Q21–29: History &amp; Culture</option>
+                <option value="economy">Q30–38: Economy &amp; Indices</option>
+                <option value="polity">Q39–50: Governance &amp; Polity</option>
+                <option value="science">Q51–65: Science, Tech &amp; Computers</option>
+                <option value="maths">Q66–80: Maths, Stats &amp; Reasoning</option>
+                <option value="labour">Q81–95: Labour Codes &amp; EPFO</option>
+                <option value="accountancy">Q96–110: Accountancy, Audit &amp; Ins</option>
+                <option value="current">Q111–120: 2025–26 Current &amp; Schemes</option>
+                <option value="flagged">Bookmarked Only</option>
+                <option value="wrong">Incorrect Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mock-scoreboard">
+            <div class="score-pill"><span>Timer</span><strong id="mock-timer">120:00</strong></div>
+            <div class="score-pill"><span>Attempted</span><strong id="mock-attempted">0 / 120</strong></div>
+            <div class="score-pill score-good"><span>Correct</span><strong id="mock-correct">0</strong></div>
+            <div class="score-pill score-bad"><span>Wrong</span><strong id="mock-wrong">0</strong></div>
+            <div class="score-pill score-net"><span>Net Score</span><strong id="mock-net">0.00 / 300</strong></div>
+            <div class="mock-btn-group">
+              <button class="btn btn-primary btn-sm" id="mock-timer-btn">Start 2h Clock</button>
+              <button class="btn btn-secondary btn-sm" id="mock-submit-btn">Submit / Grade All</button>
+              <button class="btn btn-ghost btn-sm" id="mock-reset-btn">Reset Attempt</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mock-breakdown" class="card hidden"></div>
+        <div id="mock-questions-list" class="mock-questions-list">Loading 120 questions...</div>
+      </section>
+
+      <!-- ==================== TAB 5: SEARCH & CRAM ==================== -->
+      <section id="tab-cram" class="tab-panel">
+        <div class="card">
+          <h2>Global Instant Search Across All 6 Study Guides</h2>
+          <p class="muted">Search any section number, committee, accounting standard, or 2026 update across the entire pack.</p>
+          <div class="search-bar-lg">
+            <input type="search" id="global-search-input" placeholder="Try: 25,000 | VISHWAS | Section 125 | 180 days | AS-1 | Subrogation | 16th Finance | 159.80" />
+          </div>
+          <div id="global-search-results" class="search-results"></div>
+        </div>
+
+        <div class="card">
+          <h3>Pocket Formula &amp; Threshold Flashcards (Tap to Flip)</h3>
+          <div id="flashcards-grid" class="flashcards-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="bnav-btn active" data-tab="tracker"><span>📋</span><small>Tracker</small></button>
+      <button class="bnav-btn" data-tab="reader"><span>📖</span><small>Notes</small></button>
+      <button class="bnav-btn" data-tab="pdf"><span>📄</span><small>PDFs</small></button>
+      <button class="bnav-btn" data-tab="mock"><span>📝</span><small>Mock</small></button>
+      <button class="bnav-btn" data-tab="cram"><span>⚡</span><small>Search</small></button>
+    </nav>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
