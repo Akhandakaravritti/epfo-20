@@ -52,23 +52,7 @@
     { id: "d4_3", day: "Day 4 · Dec 19 (Pre-Exam)", text: "Light flashcard skim of thresholds & sleep by 10:30 PM", tab: "cram", done: false }
   ];
 
-  const FLASHCARDS = [
-    { q: "EPFO Mandatory Wage Ceiling (Sept 17, 2026)", a: "₹15,000 → ₹25,000/mo (S.O. 5109(E)). Max EPS 8.33% rises ₹1,250 → ₹2,083/mo. First revision since Sept 2014." },
-    { q: "VISHWAS 2026 vs AMNESTY 2026 (June 29, 2026)", a: "VISHWAS: reduces Sec 14B (EPF) / Sec 128 (SS Code) damages to 0.25%/0.50%/1.00% pm. AMNESTY: regularises legacy IT-recognised PF trusts lacking Sec 17 exemption." },
-    { q: "4 Labour Codes (In force Nov 21, 2025) — Headcounts", a: "Standing Orders & Closure/Retrenchment = 300. Factory = 20(power)/40(no power). Contract = 50. Crèche = 50 (gender-neutral). Welfare Off = 250. Safety Comm = 500." },
-    { q: "OSHWC Sec 32 Annual Leave & SS Code Sec 125 Inquiry", a: "Annual leave threshold cut 240 → 180 days (carry-forward cap 30 days). Sec 125 EPF/ESI inquiry limitation = 5 years (2-year completion target)." },
-    { q: "Code on Social Security Sec 53 Gratuity Rules", a: "Permanent = 5 yrs; Working Journalists = 3 yrs; Fixed-Term Employees (FTE) = 1 yr pro-rata! Formula: (15/26) × Last Wage × Completed yrs." },
-    { q: "IR Code Sec 62 Strike Notice & Negotiating Union", a: "Notice within 60 days + 14-day cooling off for ALL establishments. ≥50% mass casual leave = strike. Sole Union = 51%; Council = 20%." },
-    { q: "Gig & Platform Workers Social Security Fund", a: "Aggregators contribute 1%–2% of annual turnover, capped at 5% of total amount paid/payable to gig & platform workers." },
-    { q: "EC Act 1923 Compensation & Cap", a: "Wage cap = ₹15,000/mo! Death = 50% × Wage(capped) × Factor. PTD = 60% × Wage(capped) × Factor. Commissioner disposal = 3 months." },
-    { q: "AS-1 Assumptions vs Considerations", a: "Assumptions (GCA): Going Concern, Consistency, Accrual. Considerations: Prudence, Substance over Form, Materiality." },
-    { q: "Auditing: SA 230, SA 300 & Sec 143(12)", a: "SA 230: Audit File ≠ Audit Documentation (retain 7 yrs). SA 300: Overall Audit Strategy sets scope/timing/direction. Sec 143(12): Fraud ≥₹1 Cr → Board/AC then Central Govt." },
-    { q: "Sabka Bima, Sabki Raksha Act, 2025 (Insurance)", a: "Insurance FDI 74% → 100%; Foreign Reinsurance NOF ₹5,000Cr → ₹1,000Cr; share transfer IRDAI approval 1% → 5%. Life Insurance ≠ Indemnity/Subrogation." },
-    { q: "16th Finance Commission (2026–31) Weights", a: "Vertical = 41%. Horizontal: Income Distance 42.5%, Pop(2011) 17.5%, Area 10%, Demog Perf 10%, Forest 10%, Contribution to GDP 10% (NEW!), Tax Effort 0%." },
-    { q: "Budget 2026–27, RBI Dec 2026 & MSME (Apr 2025)", a: "FD = 4.3%, Capex ₹12.2L Cr. RBI Repo = 6.00% (SDF 5.75%, MSF 6.25%). MSME Inv/Turn: Micro 2.5/10 Cr, Small 25/100 Cr, Medium 125/500 Cr." },
-    { q: "Statistics Combined SD & Empirical Relation", a: "Mode = 3·Median − 2·Mean. CV = (σ/X̄)×100 (relative measure). Shift of origin (+c) changes Mean/Med/Mode, NOT Variance/SD!" },
-    { q: "2026 India Culture, Space, Indices & Sports", a: "45th UNESCO = Sarnath; 11 Classical Langs; 103 Ramsar; HDI 127 (0.700 High HD); T20 WC India beat NZ; CWG 39 medals; Asian Games 85 medals." }
-  ];
+  const FLASHCARDS = Array.isArray(window.EPFO_FLASHCARDS) ? window.EPFO_FLASHCARDS : [];
 
   const loadState = () => {
     try {
@@ -838,19 +822,131 @@
   });
 
   // ==================== GLOBAL SEARCH & FLASHCARDS ====================
-  const renderFlashcards = () => {
-    const grid = document.getElementById("flashcards-grid");
-    grid.innerHTML = "";
-    FLASHCARDS.forEach(fc => {
-      const card = document.createElement("div");
-      card.className = "flashcard";
-      card.innerHTML = `<div class="flashcard-q">${fc.q}</div><div class="flashcard-a hidden">${fc.a}</div><small class="muted">Tap to flip</small>`;
-      card.addEventListener("click", () => {
-        card.querySelector(".flashcard-a").classList.toggle("hidden");
-      });
-      grid.appendChild(card);
-    });
+  let fcActiveCat = "All";
+  let fcGridMode = false;
+  let fcIndex = 0;
+
+  const getFilteredFlashcards = () => {
+    const mastered = state.fcMastered || {};
+    if (fcActiveCat === "All") return FLASHCARDS;
+    if (fcActiveCat === "Need Review") return FLASHCARDS.filter(c => !mastered[c.id]);
+    return FLASHCARDS.filter(c => c.cat === fcActiveCat);
   };
+
+  const renderFlashcards = () => {
+    state.fcMastered = state.fcMastered || {};
+    const masteredCount = FLASHCARDS.filter(c => state.fcMastered[c.id]).length;
+    document.getElementById("fc-progress-text").textContent = `Mastered: ${masteredCount} / ${FLASHCARDS.length} · Tap card to flip`;
+    document.getElementById("fc-progress-bar").style.width = FLASHCARDS.length ? `${(masteredCount / FLASHCARDS.length) * 100}%` : "0%";
+
+    // Category Pills
+    const cats = ["All", "Need Review", ...Array.from(new Set(FLASHCARDS.map(c => c.cat)))];
+    const pillsEl = document.getElementById("fc-cat-pills");
+    pillsEl.innerHTML = "";
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = `doc-pill ${fcActiveCat === cat ? "active" : ""}`;
+      const count = cat === "All" ? FLASHCARDS.length : cat === "Need Review" ? FLASHCARDS.length - masteredCount : FLASHCARDS.filter(c => c.cat === cat).length;
+      btn.textContent = `${cat} (${count})`;
+      btn.addEventListener("click", () => {
+        fcActiveCat = cat;
+        fcIndex = 0;
+        renderFlashcards();
+      });
+      pillsEl.appendChild(btn);
+    });
+
+    const filtered = getFilteredFlashcards();
+    const focusWrap = document.getElementById("fc-focus-wrap");
+    const grid = document.getElementById("flashcards-grid");
+
+    if (fcGridMode) {
+      focusWrap.classList.add("hidden");
+      grid.classList.remove("hidden");
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="muted">All cards in this filter are mastered!</div>`;
+        return;
+      }
+      filtered.forEach(fc => {
+        const isDone = !!state.fcMastered[fc.id];
+        const card = document.createElement("div");
+        card.className = `flashcard ${isDone ? "mastered" : ""}`;
+        card.innerHTML = `<div class="flashcard-q">${fc.q}</div><div class="flashcard-a hidden">${fc.a}</div><small class="muted">${fc.cat} · ${isDone ? "✓ Mastered" : "Tap to flip"}</small>`;
+        card.addEventListener("click", () => {
+          card.querySelector(".flashcard-a").classList.toggle("hidden");
+        });
+        grid.appendChild(card);
+      });
+    } else {
+      grid.classList.add("hidden");
+      focusWrap.classList.remove("hidden");
+      const cardEl = document.getElementById("fc-focus-card");
+      const qEl = document.getElementById("fc-focus-q");
+      const aEl = document.getElementById("fc-focus-a");
+      const catEl = document.getElementById("fc-focus-cat");
+      const hintEl = document.getElementById("fc-focus-hint");
+
+      if (filtered.length === 0) {
+        catEl.textContent = "Done!";
+        qEl.textContent = "All cards in this deck are mastered!";
+        aEl.classList.add("hidden");
+        hintEl.textContent = "Switch category to 'All' or reset mastery.";
+        cardEl.classList.remove("mastered");
+        return;
+      }
+      if (fcIndex >= filtered.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = filtered.length - 1;
+      const fc = filtered[fcIndex];
+      const isDone = !!state.fcMastered[fc.id];
+      cardEl.classList.toggle("mastered", isDone);
+      catEl.textContent = `${fc.cat} · Card ${fcIndex + 1} / ${filtered.length}${isDone ? " · ✓ Mastered" : ""}`;
+      qEl.textContent = fc.q;
+      aEl.textContent = fc.a;
+      aEl.classList.add("hidden");
+      hintEl.textContent = "Tap card to reveal answer";
+    }
+  };
+
+  document.getElementById("fc-focus-card").addEventListener("click", () => {
+    document.getElementById("fc-focus-a").classList.toggle("hidden");
+  });
+  document.getElementById("fc-prev-btn").addEventListener("click", () => {
+    fcIndex--; renderFlashcards();
+  });
+  document.getElementById("fc-next-btn").addEventListener("click", () => {
+    fcIndex++; renderFlashcards();
+  });
+  document.getElementById("fc-gotit-btn").addEventListener("click", () => {
+    const filtered = getFilteredFlashcards();
+    if (!filtered.length) return;
+    state.fcMastered = state.fcMastered || {};
+    state.fcMastered[filtered[fcIndex].id] = true;
+    saveState();
+    fcIndex++;
+    renderFlashcards();
+  });
+  document.getElementById("fc-review-btn").addEventListener("click", () => {
+    const filtered = getFilteredFlashcards();
+    if (!filtered.length) return;
+    state.fcMastered = state.fcMastered || {};
+    delete state.fcMastered[filtered[fcIndex].id];
+    saveState();
+    fcIndex++;
+    renderFlashcards();
+  });
+  document.getElementById("fc-mode-btn").addEventListener("click", (e) => {
+    fcGridMode = !fcGridMode;
+    e.target.textContent = fcGridMode ? "Switch to Focus Card" : "Switch to Grid View";
+    renderFlashcards();
+  });
+  document.getElementById("fc-reset-btn").addEventListener("click", () => {
+    if (!confirm("Reset flashcard mastery progress?")) return;
+    state.fcMastered = {};
+    fcIndex = 0;
+    saveState();
+    renderFlashcards();
+  });
 
   let allDocsPreloaded = false;
   const preloadAllDocs = async () => {

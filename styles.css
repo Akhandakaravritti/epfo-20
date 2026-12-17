@@ -677,6 +677,7 @@ mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3p
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 10px;
+  margin-top: 12px;
 }
 .flashcard {
   background: var(--surface-2);
@@ -684,11 +685,12 @@ mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3p
   border-radius: 12px;
   padding: 14px;
   cursor: pointer;
-  min-height: 115px;
+  min-height: 125px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
+.flashcard.mastered { border-color: var(--good); }
 .flashcard-q { font-weight: 700; font-size: 13.5px; }
 .flashcard-a {
   margin-top: 10px;
@@ -696,6 +698,35 @@ mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3p
   border-top: 1px dashed var(--border);
   font-size: 13px;
   color: var(--good);
+}
+.fc-focus-wrap { margin-top: 12px; }
+.fc-focus-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 18px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.fc-focus-card.mastered { border-color: var(--good); }
+.fc-focus-q { font-size: 17px; font-weight: 700; line-height: 1.45; }
+.fc-focus-a {
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 15px;
+  color: var(--good);
+  line-height: 1.55;
+}
+.fc-focus-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 /* Mobile Bottom Nav */

@@ -1,151 +1,161 @@
-# Head VIII Cram Sheet: Principles of Accountancy, Auditing & Insurance
+# Module 02: Accountancy, Auditing & Insurance (Zero-to-Exam Guide)
 
-> **Why this file is mandatory:** Head viii has been **exactly 15 questions (37.5 marks)** in BOTH **2023 APFC** and **2025 EPFO** (`10 Accountancy + 2–3 Auditing + 1–2 Insurance`), plus APFC Duties explicitly list *Cash Book, Bank Reconciliation, Accounts, Legal, Pension*.
-
----
-
-## 1. Accounting Principles, Concepts & Standards (2–4 Qs Every Paper!)
-
-### A. AS-1: Disclosure of Accounting Policies (Repeated in 2023 APFC & 2025!)
-- **3 Fundamental Accounting Assumptions (`GCA`):** **Going Concern** (basis of intrinsic/historical cost asset valuation rather than realizable value!), **Consistency**, **Accrual**. *(TRAP: Matching Concept & Conservatism are NOT fundamental accounting assumptions under AS-1 — 2025 Q97!)*
-- **3 Major Considerations in Selecting Accounting Policies:** **Prudence**, **Substance over Form**, **Materiality**. *(TRAP: Consistency is an Assumption, NOT one of these three Considerations — 2023 APFC Q79!)*
-
-### B. Other Core Accounting Concepts & Conventions
-- **Business Entity:** Owner & business distinct; Capital is a **Liability** (credit balance!).
-- **Money Measurement:** Only monetary items recorded (employee morale, new competitor, departmental rift NOT recorded — `2020 Q108`).
-- **Dual Aspect:** `Assets = Liabilities + Capital`.
-- **Matching Concept:** Expenses incurred in an accounting period matched against revenues earned in the same period.
-- **Revenue Recognition (AS-9):** Recognized when risk/reward transfers. *Exception (`2017 Q56`):* Gold/agricultural produce recognized when mined/harvested.
-- **Conservatism / Prudence:** *"Anticipate no profit, provide for all possible losses."* Basis for:
-  1. Inventory valuation at **Lower of Cost or NRV** (AS-2 — `2025 Q96`!)
-  2. **Provision for Doubtful Debts** & **Provision for Investment Fluctuation** (`2023 APFC Q107`)
-- **Full Disclosure:** Footnotes for **Contingent Liabilities** (`2023 EO/AO Q44`), pending lawsuits, method changes.
-- **Materiality:** Small-value stationery/calculator expensed immediately.
-
-### C. Key Accounting Standards (AS) Traps
-- **AS-2 (Valuation of Inventories):**
-  - Cost of Inventory **INCLUDES:** Cost of purchase, freight/duties, conversion costs, normal wastage, **storage costs necessary in the production process prior to a further production stage** (`2023 EO/AO Q76`!).
-  - Cost of Inventory **EXCLUDES:** **Administration overheads** (`2025 Q104`!), abnormal wastage, selling & distribution costs, general storage of finished goods, interest/borrowing costs (usually).
-- **AS-3:** Cash Flow Statement (Operating / Investing / Financing).
-- **AS-10:** Property, Plant & Equipment (PPE).
-- **AS-26:** Intangible Assets (Purchased goodwill recognized; **self-generated goodwill NOT recognized**).
+> **How to use this guide:** Written for complete beginners (non-commerce backgrounds). Every accounting term, audit rule, and insurance principle is explained from scratch with concrete examples. Covers **13–15 questions (32.5–37.5 marks)**.
 
 ---
 
-## 2. Classification of Accounts, Books, Errors & Capital vs. Revenue
+## 1. Accountancy Basics From Scratch (How Businesses Keep Books)
 
-### A. Golden Rules & Classification Traps
-| Account Type | Golden Rule | High-Trap Examples from PYQs |
-| :--- | :--- | :--- |
-| **Personal** (Natural, Artificial, Representative) | Debit the Receiver, Credit the Giver | Debtors, Creditors, Capital (Credit bal), Drawings (Debit bal), **Outstanding Rent / Prepaid Expense / Accrued Income / Rent Received in Advance** (`Representative Personal` — `2023 EO/AO Q45`, `2025 Q102, Q105`!) |
-| **Real** (Tangible & Intangible Assets) | Debit what comes in, Credit what goes out | Cash, Machinery, **Goodwill** (`2023 APFC Q110`), Patents, Inventory |
-| **Nominal** (Expenses, Losses, Incomes, Gains) | Debit Expenses/Losses, Credit Incomes/Gains | Sales, Rent, Depreciation, Bad Debts, **Income & Expenditure A/c** (`2017 Q62`, `2020 Q110`), **Branch A/c under Debtors System** (`2017 Q67`), **Revaluation A/c**, **Profit & Loss Adjustment A/c**. *(Closed to Trading/P&L at year-end, NOT balanced like Real/Personal — `2025 Q101`!)* |
+Imagine you open a small tea shop. Every time you buy tea leaves, pay rent, or sell a cup of tea, you write it down. Accounting is simply the standardized rulebook for writing these transactions down so you know:
+1. **Did I make a profit or loss this year?** (shown in the **Profit & Loss Account**)
+2. **What do I own and what do I owe on a specific date?** (shown in the **Balance Sheet**)
 
-### B. Books of Accounts (`2025 Q101–102`)
-- **Journal:** Book of **original/prime entry** (`2020 Q90`).
-- **Ledger:** **Principal book of accounts** (`2025 Q101`).
-- **Subsidiary Books:** Purchases Day Book (credit purchases of goods ONLY), Sales Day Book (**credit sales of goods ONLY — NOT cash sales**, `2025 Q102`!; **credit purchase of machinery goes to Journal Proper**, `2023 EO/AO Q43`!), Cash Book (**Cash discount** in discount column — trade discount NEVER recorded in books!).
+### The 3 Golden Rules (How Every Account is Classified)
+Every item in a business belongs to one of **3 types of accounts**:
 
-### C. Accounting Errors & Trial Balance (`2023 APFC Q43, 45` & `2025 Q99`)
-- **Trial Balance Agreement:** Proves arithmetical accuracy ONLY, **NOT conclusive proof of accuracy** (`2025 Q101`). **Suspense Account** is a **temporary** account (NOT permanent).
-- **Errors NOT Detected by Trial Balance:**
-  1. **Error of Complete Omission:** Cash sales not recorded in cash book (`2023 APFC Q45` — note: *not* an error of commission!).
-  2. **Error of Commission (wrong account/amount in subsidiary book):** Credit purchase ₹1,000 from Singh credited to Akash (`2023 APFC Q43`); Credit purchase ₹20,000 recorded as ₹2,000 in day book.
-  3. **Error of Principle:** Violating Capital vs Revenue distinction — e.g., **Purchase of asset/machinery treated as expense** (`2025 Q99`, `2023 EO/AO Q43`), or wages for machinery installation debited to Wages A/c instead of Machinery A/c (`2020 Q87`).
-  4. **Compensating Errors:** Two errors cancel out equal Dr & Cr.
-- **Errors DETECTED by Trial Balance:** Partial omission (one side posted), wrong casting/totalling of subsidiary books (*overcasting Sales Book*), wrong side posting (credit sales ₹5,000 *credited* to Ramesh's account instead of debited — `2023 APFC Q45`!), wrong balancing.
+| Type of Account | What It Covers | Golden Rule | Examples (Watch Exam Traps!) |
+| :--- | :--- | :--- | :--- |
+| **1. Personal Account** | People, companies, banks, and amounts owed *to/by* people | **Debit** the receiver<br>**Credit** the giver | Ram, SBI Bank, Debtors (customers who owe us), Creditors (suppliers we owe), **Capital** (money owner put in — always has a **Credit** balance!), **Drawings** (owner took out — Debit), **Outstanding Rent / Prepaid Expense / Rent Received in Advance** (*Representative Personal Accounts*!) |
+| **2. Real Account** | Assets & property you can own (tangible or intangible) | **Debit** what comes in<br>**Credit** what goes out | Cash, Building, Machinery, Inventory/Stock, **Goodwill** (intangible Real Account!), **Receipts & Payments Account** |
+| **3. Nominal Account** | Expenses, Losses, Incomes, and Gains | **Debit** all expenses & losses<br>**Credit** all incomes & gains | Salary, Rent, Electricity, Bad Debts, Depreciation, Sales, **Income & Expenditure Account**, **Branch Account (Debtors System)** |
 
-### D. Capital vs. Revenue Expenditure & Receipts (`2023 APFC Q41, 81` & `2025 Q98`)
-- **Capital Expenditure:** Increases earning capacity or brings new/second-hand asset to working condition:
-  - Overhaul expenses of **second-hand** machine before put to use (`2023 APFC Q81`, `2023 EO/AO Q41`)
-  - Legal fees/stamp duty to acquire property, freight & insurance on new machinery, foreign tour to purchase new machine
-  - Converting temporary shed into permanent building (`2023 APFC Q43`)
-- **Revenue Expenditure:** Maintains existing earning capacity:
-  - **Replacement of worn-out part of existing machine** (`2025 Q98`) or **₹5,000 spent to remove worn-out part** (`2023 APFC Q81`)
-  - **Depreciation** of fixed assets (`2017 Q59`)
-- **Deferred Revenue Expenditure:** Heavy ad campaign, **Preliminary Expenses** (`2017 Q58`).
-- **Capital Receipt:** **Insurance claim received for machinery destroyed by fire** (`2023 APFC Q41`), Share/Debenture issue, Sale of fixed asset. *(Insurance claim for stock destroyed = Revenue Receipt).*
+> **Exam Trap (2025 Q101–102):**
+> - **Journal** = Book of **original/prime entry** (where transactions are written first).
+> - **Ledger** = **Principal book of accounts** (where transactions are grouped by account).
+> - **Nominal accounts are NOT balanced** at year-end—they are closed/transferred to Trading or Profit & Loss A/c. Only Real and Personal accounts are balanced and carried forward to the Balance Sheet.
+> - **Cash sales** are recorded in the **Cash Book**, **NOT** in the Sales Day Book (Sales Day Book is only for *credit* sales of goods; credit purchase of *machinery* goes to **Journal Proper**, not Purchases Day Book!).
 
 ---
 
-## 3. Core Numericals, Adjustments, NPO, Ratios & BRS (APFC Duties Alert!)
+## 2. Accounting Concepts & Standards (Repeated Every Year!)
 
-### A. Adjustment Entries (`2025 Q105`)
-1. **Rent Received in Advance (Unearned Income):** `Rent Received A/c Dr.  To Rent Received in Advance A/c` (`2025 Q105`). *(Income reduced, Liability created).*
-2. **Outstanding Expenses:** `Expense A/c Dr.  To Outstanding Expense A/c`.
-3. **Prepaid Expenses:** `Prepaid Expense A/c Dr.  To Expense A/c`.
-4. **Accrued Income:** `Accrued Income A/c Dr.  To Income A/c`.
+### A. Accounting Standard-1 (AS-1): The 3 Fundamental Assumptions (`G-C-A`)
+Under AS-1, accountants automatically assume three things unless stated otherwise:
+1. **Going Concern:** The business will continue running for the foreseeable future (it is NOT shutting down tomorrow). That is why assets are valued at **historical/intrinsic cost** rather than distress/realizable liquidation value!
+2. **Consistency:** Use the same accounting methods (e.g., depreciation method) year after year so results are comparable.
+3. **Accrual:** Record income when **earned** and expenses when **incurred**, NOT just when cash is received or paid!
 
-### B. Provision vs. Reserve (`2023 APFC Q44` & `2025 Q100`)
-- **Provision:** **Charge against profit** (mandatory even in loss; for known liability whose exact amount is uncertain, e.g., Bad Debts, Tax, Depreciation).
-- **Reserve:** **Appropriation of profit** (only out of profits). **General Reserve** = any free purpose (`Dividend Equalization Reserve` is a specific reserve, NOT general!). **Capital Reserve** = out of capital profits (sale of fixed asset, forfeiture of shares, pre-incorporation profit — NOT distributable profits).
+> **Exam Trap (2023 APFC Q42 & 2025 Q97):**
+> - **Matching Concept** and **Conservatism** are **NOT** Fundamental Accounting Assumptions under AS-1 (only **Going Concern, Consistency, Accrual** are!).
+> - Under AS-1, the **3 Major Considerations in Selecting Accounting Policies** are **Prudence, Substance over Form, and Materiality** (so **Consistency** is an *Assumption*, NOT a *Consideration* — 2023 APFC Q79!).
 
-### C. Repeated Numericals (Worked Traps!)
-1. **Bad Debts & Provision (`2023 APFC Q78` & `2023 EO/AO Q77`):**
-   - Step 1: `Closing Good Debtors = Trial Balance Trade Receivables - Additional Bad Debts` (`25,00,000 - 2,00,000 = 23,00,000`).
-   - Step 2: `New Provision = 10% × 23,00,000 = 2,30,000`.
-   - Step 3: `Charge to P&L = Old Bad Debts (40k) + Addl Bad Debts (2,00k) + New Provision (2,30k) - Old Provision (1,40k) = ₹3,30,000`!
-2. **Perpetual Inventory FIFO / LIFO (`2023 EO/AO Q78` & `2023 APFC Q80`):**
-   - **TRAP:** Sort all Purchases & Issues **strictly by chronological date** before issuing!
-   - *LIFO (2023 APFC Q80):* Jan 1: 200@7 → Jan 6 issue 100@7 (rem 100@7) → Jan 8 buy 1100@8 → Jan 9 issue 200@8 (rem 100@7 + 900@8) → Jan 25 buy 300@9 → Jan 31 = `700 + 7200 + 2700 = ₹10,600`.
-3. **Operating Profit Formula (`2025 Q103`):**
-   - `Operating Profit = Gross Profit - Operating Expenses`
-   - `Operating Profit = Net Profit + Non-Operating Expenses (interest, loss on sale) - Non-Operating Incomes (dividend, rent, profit on sale)`!
-4. **Gross Profit on Cost vs Sales (`2017 Q66`):** `25% on Cost = 20% on Sales` (`25/125`).
-5. **NPO Subscription A/c (`2023 EO/AO Q79`):**
-   - `Income & Expenditure Cr. = Cash Received + Closing Outstanding + Opening Advance - Opening Outstanding - Closing Advance`.
-   - **Receipts & Payments A/c** = **Real Account** (cash basis, includes capital + revenue, opening/closing cash). **Income & Expenditure A/c** = **Nominal Account** (accrual basis, revenue only). **Legacies** = Capitalized in Balance Sheet (`2017 Q63`).
-6. **Bank Reconciliation Statement (BRS — Direct APFC Duty!):**
-   - Start with **Cash Book Dr. (Favourable) Balance:** **ADD** cheques issued not presented, interest/dividends credited directly by bank, direct deposits by customers; **SUBTRACT** cheques deposited not cleared, bank charges, dishonoured cheques, standing order payments by bank. *(Reverse signs if starting from Pass Book or Overdraft!)*.
-7. **Key Accounting Ratios & Cash Flow (`AS-3`):**
-   - **Current Ratio** = `CA / CL` (ideal `2:1`). **Quick/Acid-Test Ratio** = `(CA - Inventory - Prepaid) / CL` (ideal `1:1`).
-   - **Debt-Equity Ratio** = `Long-term Debt / Shareholders' Funds`.
-   - **Operating Cash Flow:** Depreciation & loss on sale of asset **added back**; increase in CA **deducted**; increase in CL **added**. Interest/dividends paid = Financing (non-financial firms); Capex/asset sale = Investing.
-8. **Bills of Exchange, Consignment, Partnership, Share Capital:**
-   - **Bills of Exchange:** 3 parties (Drawer, Drawee, Payee); **3 Days of Grace** added to maturity date (if public holiday → preceding business day; emergency holiday → succeeding day); **Noting Charges** borne by **Drawee** (acceptor). **Promissory Note** = 2 parties (Maker, Payee), no acceptance needed.
-   - **Partnership:** Absent agreement → P&L shared **equally** (`2017 Q70`), **no** interest on capital/drawings, **6% p.a.** interest on partner's loan! Sacrificing Ratio = `Old - New`.
-   - **Share Capital:** Max discount on reissue of forfeited shares = **amount already forfeited** on those shares. Balance in Share Forfeiture A/c transferred to **Capital Reserve**. **Buyback** cannot exceed **25%** of paid-up capital + free reserves (post debt-equity ≤ 2:1).
+### B. Other Must-Know Concepts & AS-2 (Inventory)
+- **Business Entity:** Owner and business are separate. Money invested by owner (`Capital`) is a **liability** of the business toward the owner (Credit balance!).
+- **Money Measurement:** Only things measurable in money are recorded (worker morale, a new competitor, or a fight between managers are **NOT** recorded).
+- **Conservatism (Prudence):** *"Anticipate no profit, provide for all possible losses."* This is the rule behind:
+  - Valuing closing stock at **Cost or Net Realisable Value (NRV), whichever is lower** (AS-2 — 2025 Q96!).
+  - Creating **Provision for Doubtful Debts** and **Provision for Investment Fluctuation**.
+- **Full Disclosure:** Disclose important hidden risks as footnotes (e.g., **Contingent Liabilities** like pending court cases).
+- **AS-2 (Cost of Inventory):**
+  - **INCLUDES:** Purchase price, freight/taxes, conversion cost, normal wastage, and **storage costs necessary in the production process prior to a further production stage** (e.g., ageing wine/cheese).
+  - **EXCLUDES:** **General administration overheads** (2025 Q104!), abnormal wastage, selling & distribution costs, general finished-goods storage.
 
 ---
 
-## 4. Auditing (3 Qs in 2025, 2 in 2023 APFC — SAs + Companies Act 2013!)
+## 3. Capital vs. Revenue & The 4 Types of Accounting Errors
 
-- **Core Concepts (`2023 APFC Q108–109`, `2025 Q108–110`):**
-  - Audit does **NOT** include preparation of books of accounts (that's management's job!).
-  - **Vouching** ("backbone of auditing"): Inspecting documentary evidence to verify **authenticity & validity of transactions** (`2025 Q109`).
-  - **Verification:** Proving **existence, ownership, possession, valuation, disclosure, and charge/encumbrance** of Balance Sheet assets/liabilities (`2025 Q110`: checking historical accuracy of accounts is *NOT* verification!).
-  - **Teeming & Lading:** Fraud of delaying cash receipts and covering shortage using subsequent customer receipts.
-  - **Window Dressing:** Overstating financial health; **Secret Reserves:** Understating profits/assets (violates True & Fair view).
-- **Standards on Auditing (SAs) — Direct Hit List:**
-  - **SA 200:** Overall Objectives of Independent Auditor; **Professional Skepticism**; Inherent limitations (reasonable, NOT absolute assurance).
-  - **SA 230 (Audit Documentation):** Records of procedures, evidence, conclusions. **Audit File** = folders/storage media containing **Audit Documentation** — **Audit File and Audit Documentation are NOT the same** (`2025 Q108`!). Retention period = **7 years** from date of auditor's report; assembly within **60 days**.
-  - **SA 240:** Fraud responsibility (Primary responsibility = **Management & TCWG**, NOT auditor).
-  - **SA 300:** **Overall Audit Strategy** sets **scope, timing and direction** and guides development of detailed **Audit Plan** (`2023 APFC Q109`).
-  - **SA 315 & 320:** Risk of Material Misstatement (`Audit Risk = Inherent Risk × Control Risk × Detection Risk`); Materiality.
-  - **SA 500 & 505:** Audit Evidence (External/written > Internal/oral) & External Confirmations.
-  - **SA 700 / 705 / 706:** Audit Opinions — **Unmodified (Clean)**, **Qualified** ("except for"), **Adverse** (material & pervasive misstatements), **Disclaimer** (unable to obtain evidence + pervasive).
-- **Companies Act, 2013 Audit Rules:**
-  - **Sec 139:** First auditor appointed by Board within **30 days** (else EGM 90 days). Term: **1 term of 5 yrs** (individual), **2 terms of 5 yrs** (firm) for listed/prescribed cos.
-  - **Sec 141:** Disqualifications (body corporate except LLP, officer/employee, partner/relative holding security >₹1L, indebtedness >₹5L, **ceiling 20 companies** excluding OPC/dormant/small/pvt `<₹100 Cr`).
-  - **Sec 143(12) Fraud Reporting (`2023 EO/AO Q80`):** Fraud **≥ ₹1 crore** → report to Board/Audit Committee within 2 days, then to **Central Government** (MCA) within 45/60 days (Form ADT-4). `< ₹1 crore` → Board/Audit Committee only.
-  - **Sec 144:** Prohibited non-audit services (accounting/bookkeeping, internal audit, actuarial, investment advisory/banking, outsourced financial services).
-  - **Sec 138:** Internal Audit; **Sec 148:** Cost Audit (by **Cost Accountant**, NOT statutory financial auditor!). **CARO 2020** (21 reporting clauses; applies to companies except banking, insurance, Sec 8, OPC, small co.). **CAG** appoints Govt Company auditors under **Sec 139(5)/(7)**.
+### A. Capital vs. Revenue Expenditure (Long-Term Asset vs. Day-to-Day Expense)
+- **Capital Expenditure (One-time / Long-term benefit > 1 year / Increases capacity):**
+  - Buying land, building, or machinery (+ freight, transit insurance, legal stamp duty, or foreign travel to buy it).
+  - **Overhaul / repair of a SECOND-HAND machine BEFORE putting it to use** (makes it ready to work → Capital!).
+  - Converting a temporary shed into a permanent building.
+- **Revenue Expenditure (Recurring / Maintains existing capacity):**
+  - Salaries, rent, electricity, **replacing a worn-out part of an existing machine** (2025 Q98!), **depreciation**.
+- **Deferred Revenue Expenditure:** Huge one-time expense whose benefit lasts 3–5 years (e.g., **Preliminary Expenses** when starting a company, massive launch ad campaign).
+- **Capital Receipt vs. Revenue Receipt:** Insurance claim received for **machinery destroyed by fire** = **Capital Receipt** (2023 APFC Q41); insurance claim for **stock/goods** = Revenue Receipt.
+
+### B. Trial Balance & The 4 Types of Errors
+A **Trial Balance** lists all Ledger Debit balances in one column and Credit balances in the other. If `Total Debits = Total Credits`, it **only proves arithmetical accuracy**—it is **NOT** conclusive proof that there are no mistakes! (If it doesn't tally, we temporarily put the difference in a **Suspense Account**).
+
+**Errors NOT Detected by Trial Balance (Both sides still equal!):**
+1. **Error of Complete Omission:** Completely forgot to record a transaction (e.g., cash sales not recorded in Cash Book at all).
+2. **Error of Principle:** Breaking a basic accounting rule — specifically treating **Capital Expenditure as Revenue Expense** (e.g., recording purchase of furniture/machinery as "Repairs" or "Office Expense", or debiting machinery installation wages to Wages A/c instead of Machinery A/c).
+3. **Error of Commission (Wrong account / wrong amount in original book):** Crediting ₹1,000 purchase from Mr. Singh to Mr. Akash's account (credit went to *some* supplier, so Trial Balance still tallies!), or recording ₹20,000 as ₹2,000 in the Day Book.
+4. **Compensating Errors:** Two unrelated mistakes of the exact same rupee amount on opposite sides cancel each other out.
+
+**Errors DETECTED by Trial Balance (One side wrong → Totals mismatch!):**
+- Posting only one side, wrong totalling (*overcasting Sales Book*), posting on the **wrong side** (credit sales of ₹5,000 *credited* to Ramesh instead of debited), wrong balancing of a ledger account.
 
 ---
 
-## 5. Insurance (2025–2026 Reforms + 7 Core Principles)
+## 4. Provisions vs. Reserves, Adjustment Entries & Worked Numericals
 
-- **7 Fundamental Principles of Insurance:**
-  1. **Utmost Good Faith (*Uberrimae Fidei*):** Disclose all material facts.
-  2. **Insurable Interest:** Must exist **at inception** in Life Insurance; **at loss** in Marine; **both inception & loss** in Fire.
-  3. **Indemnity:** Restore insured to pre-loss financial position, no profit. **LIFE INSURANCE IS NOT A CONTRACT OF INDEMNITY** (`2025 Q107`!).
-  4. **Subrogation (`2023 APFC Q111`):** Corollary of Indemnity. Insurer steps into insured's shoes to recover from liable third party (*NOT applicable to Life Insurance!*).
-  5. **Contribution:** If multiple policies cover same risk, insurers share loss proportionately (*NOT applicable to Life Insurance!*).
-  6. **Proximate Cause (*Causa Proxima*):** Nearest/dominant active efficient cause determines liability.
-  7. **Mitigation of Loss (`2025 Q106`):** Insured must take reasonable steps to minimize damage.
-- **Social Insurance vs. Private Insurance (`2016 APFC Q23`):** Social = Mandatory, Statutory Rights, Social Adequacy over Individual Equity, funded by tripartite/govt/contributions. Private = Voluntary, Contractual Rights, Individual Equity.
-- **2025–2026 Insurance Law Overhaul — *Sabka Bima, Sabki Raksha (Amendment of Insurance Laws) Act, 2025*:**
-  - Raised Insurance FDI ceiling from **74% → 100%**.
-  - Amends **Insurance Act 1938**, **LIC Act 1956**, and **IRDA Act 1999**.
-  - Reduced Net Owned Fund requirement for Foreign Reinsurance Branches from **₹5,000 Cr → ₹1,000 Cr**.
-  - Raised prior IRDAI approval threshold for share capital transfer from **1% → 5%**.
+### A. Provision vs. Reserve (Repeated in 2023 & 2025!)
+- **Provision:** A **charge against profit** (must be created *even if the business has a loss*!) for a known liability whose exact amount isn't certain yet (e.g., Provision for Doubtful Debts, Provision for Tax, Depreciation).
+- **Reserve:** An **appropriation of profit** (created *only if there is profit*) to strengthen the business.
+  - **General Reserve:** Free to use for any purpose.
+  - **Specific Reserve:** Only for a specific goal (e.g., *Dividend Equalization Reserve* — NOT a general reserve!).
+  - **Capital Reserve:** Created out of capital profits (profit on sale of fixed asset, forfeited shares) — NOT normal distributable profit!
+
+### B. Year-End Adjustment Journal Entries
+- **Rent Received in Advance (Unearned Income):** We received next year's rent early, so reduce this year's income and create a liability:
+  `Rent Received A/c Dr.  To Rent Received in Advance A/c` (2025 Q105!)
+- **Outstanding Expense (Unpaid):** `Expense A/c Dr.  To Outstanding Expense A/c`
+- **Prepaid Expense:** `Prepaid Expense A/c Dr.  To Expense A/c`
+- **Accrued Income (Earned but not yet received):** `Accrued Income A/c Dr.  To Income A/c`
+
+### C. 5 Must-Know Worked Numericals (Step-by-Step!)
+
+1. **Bad Debts & Provision Charged to Profit & Loss A/c (2023 APFC Q78):**
+   - *Given:* Trade Receivables = ₹25,00,000; Old Bad Debts = ₹40,000; Old Provision = ₹1,40,000; Additional Bad Debts = ₹2,00,000; Policy = 10% provision on good debtors.
+   - *Step 1:* Good Debtors = `25,00,000 - 2,00,000 = ₹23,00,000`.
+   - *Step 2:* New Closing Provision needed = `10% × 23,00,000 = ₹2,30,000`.
+   - *Step 3:* `P&L Charge = Old Bad Debts (40,000) + Additional Bad Debts (2,00,000) + New Provision (2,30,000) − Old Provision (1,40,000) = ₹3,30,000`.
+2. **Perpetual Inventory FIFO / LIFO (Watch Out-of-Order Dates Trap!):**
+   - *Rule:* **FIFO** (First-In, First-Out) sells oldest stock first. **LIFO** (Last-In, First-Out) sells newest stock in hand *on that sale date* first.
+   - *Trap:* UPSC prints all Purchases at the top and Issues at the bottom out of date order! **Always sort by date first** (`Jan 1 → Jan 6 → Jan 8 → Jan 9 → Jan 25`).
+3. **Bank Reconciliation Statement (BRS — Explicitly in APFC Official Duties!):**
+   - *Why?* Your Cash Book bank column and the Bank's Pass Book often don't match on the last day of the month due to timing delays.
+   - *Starting from Favourable Cash Book Debit Balance:*
+     - **ADD (+):** Cheques issued by you but not yet presented to bank; Interest/dividends credited by bank; Direct deposits by customers.
+     - **SUBTRACT (−):** Cheques deposited by you but not yet cleared; Bank charges/fees; Dishonoured cheques; Direct payments made by bank (standing order).
+     - *(If starting from Pass Book Credit balance or Overdraft, reverse the signs!)*
+4. **Operating Profit Formula (2025 Q103):**
+   - `Operating Profit = Net Profit + Non-Operating Expenses (interest, loss on asset sale) − Non-Operating Incomes (dividend, rent, profit on asset sale)`
+5. **Non-Profit Organizations (NPOs — Clubs, Schools) & Ratios:**
+   - **Receipts & Payments A/c** = Summary of Cash Book (**Real Account**, includes capital + revenue, cash basis).
+   - **Income & Expenditure A/c** = Like P&L (**Nominal Account**, revenue items only, accrual basis). **Legacies** (donations by will) are capitalized in Balance Sheet.
+   - **Subscription Income:** `Cash Received + Closing Outstanding + Opening Advance − Opening Outstanding − Closing Advance`.
+   - **Ratios:** Current Ratio = `Current Assets / Current Liabilities` (ideal `2:1`). Quick Ratio = `(Current Assets − Inventory − Prepaid) / Current Liabilities` (ideal `1:1`).
+   - **Partnership:** Absent a written agreement → Profits/losses shared **equally**, NO interest on capital/drawings, **6% p.a.** interest on partner's loan.
+   - **Bills of Exchange:** 3 parties (Drawer, Drawee, Payee) + **3 Days of Grace** added to maturity date (public holiday → preceding working day; emergency holiday → next working day).
+
+---
+
+## 5. Auditing & Standards on Auditing (2–3 Questions Every Paper!)
+
+**What is Auditing?** Management prepares the financial books. An independent **Auditor** checks those books and gives an opinion on whether they show a **"True and Fair View"** (auditing does **NOT** include preparing the books of accounts!).
+
+- **Vouching:** Checking original bills, receipts, and invoices to prove that every recorded transaction is **genuine and authorized** (*"backbone of auditing"* — 2025 Q109).
+- **Verification:** Checking Balance Sheet assets and liabilities to confirm their **existence, ownership, possession, valuation, and any loan/charge** on them (*"checking historical accuracy of accounts" is NOT verification* — 2025 Q110).
+- **Teeming & Lading:** A cash fraud where a cashier steals cash from Customer A, then uses Customer B's later payment to cover A's balance, and so on.
+- **Key Standards on Auditing (SAs):**
+  - **SA 200:** Auditor must maintain **Professional Skepticism** (questioning mind) and gives *reasonable* (not 100% absolute) assurance.
+  - **SA 230 (Audit Documentation):** Written record of audit procedures and evidence (retained for **7 years**; assembled within **60 days**). **Audit File** (the folder/storage) and **Audit Documentation** (the contents) are **NOT the same** (2025 Q108!).
+  - **SA 240:** Primary responsibility to prevent/detect fraud rests with **Management**, not the auditor.
+  - **SA 300:** **Overall Audit Strategy** sets the **scope, timing, and direction** of the audit and guides the detailed **Audit Plan** (2023 APFC Q109!).
+  - **SA 700 / 705:** Four Audit Opinions — **Unmodified (Clean)**, **Qualified** ("except for" a non-pervasive issue), **Adverse** (material & pervasive misstatements), **Disclaimer** (unable to get evidence + pervasive).
+- **Companies Act, 2013 Auditor Rules:**
+  - **Term (Sec 139):** Individual auditor = max **1 term of 5 years**; Audit Firm = max **2 terms of 5 years** (in listed/prescribed companies).
+  - **Fraud Reporting (Sec 143(12)):** If fraud involves **₹1 crore or more**, auditor reports to Board/Audit Committee (within 2 days) and then to the **Central Government** (Form ADT-4). Below ₹1 crore → report only to Board/Audit Committee.
+  - **Prohibited Services (Sec 144):** Statutory auditor CANNOT do bookkeeping, internal audit, actuarial, or investment banking for the same company.
+  - **Cost Audit (Sec 148):** Done only by a practising **Cost Accountant** (not the financial CA auditor).
+
+---
+
+## 6. Insurance Principles & 2025 Law Overhaul (1–3 Questions)
+
+### The 7 Fundamental Principles of Insurance
+1. **Utmost Good Faith (*Uberrimae Fidei*):** Both sides must tell the complete truth (hiding a pre-existing illness voids a policy).
+2. **Insurable Interest:** You can only insure something if its loss hurts you financially. Must exist **at inception** (Life), **at time of loss** (Marine), **both inception & loss** (Fire).
+3. **Indemnity:** Insurance compensates actual financial loss so you cannot make a *profit* from a disaster. **LIFE INSURANCE IS NOT A CONTRACT OF INDEMNITY** (you cannot put a rupee price on human life — 2025 Q107!).
+4. **Subrogation:** Once the insurer pays your claim for damage caused by a third party, the insurer steps into your shoes to sue/recover from that third party (*does NOT apply to Life Insurance*).
+5. **Contribution:** If you insured the same warehouse with two insurers, they split the actual loss proportionately (*does NOT apply to Life Insurance*).
+6. **Proximate Cause (*Causa Proxima*):** The nearest/dominant active cause decides whether the claim is paid.
+7. **Mitigation of Loss:** The insured must take reasonable steps to reduce damage (you cannot watch your insured shop burn without calling the fire brigade — 2025 Q106!).
+
+### 2025 Insurance Reform: *Sabka Bima, Sabki Raksha (Amendment of Insurance Laws) Act, 2025*
+- Raised **Foreign Direct Investment (FDI)** limit in Indian insurance companies from **74% to 100%**.
+- Amends 3 laws: **Insurance Act (1938)**, **LIC Act (1956)**, and **IRDA Act (1999)**.
+- Cut Net Owned Fund requirement for Foreign Reinsurance Branches from **₹5,000 crore to ₹1,000 crore**.
+- Raised prior IRDAI approval threshold for share capital transfers from **1% to 5%**.

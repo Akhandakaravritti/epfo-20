@@ -28,7 +28,7 @@
         <button class="nav-btn" data-tab="reader">MD Reader</button>
         <button class="nav-btn" data-tab="pdf">PDF Reader</button>
         <button class="nav-btn" data-tab="mock">120-Q Mock</button>
-        <button class="nav-btn" data-tab="cram">Search &amp; Cram</button>
+        <button class="nav-btn" data-tab="cram">Flashcards &amp; Search</button>
       </nav>
 
       <div class="topbar-actions">
@@ -236,20 +236,49 @@
         <div id="mock-questions-list" class="mock-questions-list">Loading 120 questions...</div>
       </section>
 
-      <!-- ==================== TAB 5: SEARCH & CRAM ==================== -->
+      <!-- ==================== TAB 5: FLASHCARDS & SEARCH ==================== -->
       <section id="tab-cram" class="tab-panel">
         <div class="card">
-          <h2>Global Instant Search Across All 6 Study Guides</h2>
-          <p class="muted">Search any section number, committee, accounting standard, or 2026 update across the entire pack.</p>
+          <div class="card-header">
+            <div>
+              <h2>Interactive Flashcards (88 High-Yield Cards)</h2>
+              <p class="muted" id="fc-progress-text">Mastered: 0 / 88 · Tap card to flip</p>
+            </div>
+            <div class="mock-btn-group">
+              <button class="btn btn-secondary btn-sm" id="fc-mode-btn">Switch to Grid View</button>
+              <button class="btn btn-ghost btn-sm" id="fc-reset-btn">Reset Mastery</button>
+            </div>
+          </div>
+          <div class="progress-bar" style="margin-bottom:12px;"><div class="progress-fill" id="fc-progress-bar"></div></div>
+          <div class="doc-pills" id="fc-cat-pills"></div>
+
+          <!-- Single-Card Focus Mode -->
+          <div id="fc-focus-wrap" class="fc-focus-wrap">
+            <div id="fc-focus-card" class="fc-focus-card">
+              <span class="pill pill-accent" id="fc-focus-cat">Category</span>
+              <div class="fc-focus-q" id="fc-focus-q">Loading...</div>
+              <div class="fc-focus-a hidden" id="fc-focus-a"></div>
+              <small class="muted" id="fc-focus-hint">Tap card to reveal answer</small>
+            </div>
+            <div class="fc-focus-actions">
+              <button class="btn btn-ghost btn-sm" id="fc-prev-btn">◀ Prev</button>
+              <button class="btn btn-secondary btn-sm" id="fc-review-btn">↻ Need Review</button>
+              <button class="btn btn-primary btn-sm" id="fc-gotit-btn">✓ Got It</button>
+              <button class="btn btn-ghost btn-sm" id="fc-next-btn">Next ▶</button>
+            </div>
+          </div>
+
+          <!-- Grid Mode -->
+          <div id="flashcards-grid" class="flashcards-grid hidden"></div>
+        </div>
+
+        <div class="card">
+          <h3>Global Instant Search Across All 6 Study Guides</h3>
+          <p class="muted">Search any term, section number, or 2026 update across all guides.</p>
           <div class="search-bar-lg">
             <input type="search" id="global-search-input" placeholder="Try: 25,000 | VISHWAS | Section 125 | 180 days | AS-1 | Subrogation | 16th Finance | 159.80" />
           </div>
           <div id="global-search-results" class="search-results"></div>
-        </div>
-
-        <div class="card">
-          <h3>Pocket Formula &amp; Threshold Flashcards (Tap to Flip)</h3>
-          <div id="flashcards-grid" class="flashcards-grid"></div>
         </div>
       </section>
     </main>
@@ -260,7 +289,7 @@
       <button class="bnav-btn" data-tab="reader"><span>📖</span><small>Notes</small></button>
       <button class="bnav-btn" data-tab="pdf"><span>📄</span><small>PDFs</small></button>
       <button class="bnav-btn" data-tab="mock"><span>📝</span><small>Mock</small></button>
-      <button class="bnav-btn" data-tab="cram"><span>⚡</span><small>Search</small></button>
+      <button class="bnav-btn" data-tab="cram"><span>⚡</span><small>Cards</small></button>
     </nav>
   </div>
 
@@ -270,6 +299,7 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
+  <script src="flashcards.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

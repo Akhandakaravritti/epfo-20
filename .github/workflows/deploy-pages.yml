@@ -30,7 +30,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js .nojekyll _site/
+          cp index.html styles.css app.js flashcards.js .nojekyll _site/
           cp -r study-pack _site/
           cp *.pdf _site/
 
