@@ -39,6 +39,7 @@
         <a class="nav-btn" data-tab="pdf" href="?tab=pdf">PDF Reader</a>
         <a class="nav-btn" data-tab="mock" href="?tab=mock">120-Q Mock</a>
         <a class="nav-btn" data-tab="cram" href="?tab=cram">Flashcards &amp; Search</a>
+        <a class="nav-btn" data-tab="audio" href="?tab=audio">🎧 Audiobook</a>
       </nav>
 
       <div class="topbar-actions">
@@ -291,6 +292,50 @@
           <div id="global-search-results" class="search-results"></div>
         </div>
       </section>
+
+      <!-- ==================== TAB 6: AUDIOBOOK ==================== -->
+      <section id="tab-audio" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>🎧 EPFO APFC 2026 Pocket Audiobook</h2>
+              <p class="muted">Plays in background &amp; iPhone lock screen · Tap a chapter to listen</p>
+            </div>
+            <label class="checkbox-inline"><input type="checkbox" id="audio-autoplay" checked /> Auto-next chapter</label>
+          </div>
+
+          <div class="doc-pills" id="audio-chapter-pills"></div>
+
+          <div class="audio-player-box">
+            <div class="audio-now-playing">
+              <span class="pill pill-accent" id="audio-cat-badge">Labour &amp; EPFO</span>
+              <h3 id="audio-title">Select a chapter</h3>
+            </div>
+            <audio id="audio-player" controls playsinline preload="metadata" style="width:100%; margin: 10px 0;"></audio>
+            <div class="audio-controls-row">
+              <div class="speed-pills" id="audio-speed-pills">
+                <button class="btn btn-ghost btn-sm" data-rate="1">1.0x</button>
+                <button class="btn btn-ghost btn-sm" data-rate="1.25">1.25x</button>
+                <button class="btn btn-ghost btn-sm" data-rate="1.5">1.5x</button>
+                <button class="btn btn-ghost btn-sm" data-rate="1.75">1.75x</button>
+                <button class="btn btn-ghost btn-sm" data-rate="2">2.0x</button>
+              </div>
+              <div class="audio-nav-btns">
+                <button class="btn btn-secondary btn-sm" id="audio-prev-btn">⏮ Prev</button>
+                <button class="btn btn-secondary btn-sm" id="audio-next-btn">Next ⏭</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Chapter Transcript (Follow Along)</h3>
+            <button class="btn btn-ghost btn-sm" id="audio-tts-fallback">🔊 Browser Voice Fallback</button>
+          </div>
+          <div id="audio-transcript" class="audio-transcript"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Mobile Bottom Navigation -->
@@ -300,6 +345,7 @@
       <a class="bnav-btn" data-tab="pdf" href="?tab=pdf"><span>📄</span><small>PDFs</small></a>
       <a class="bnav-btn" data-tab="mock" href="?tab=mock"><span>📝</span><small>Mock</small></a>
       <a class="bnav-btn" data-tab="cram" href="?tab=cram"><span>⚡</span><small>Cards</small></a>
+      <a class="bnav-btn" data-tab="audio" href="?tab=audio"><span>🎧</span><small>Audio</small></a>
     </nav>
   </div>
 
@@ -310,6 +356,7 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
   <script src="flashcards.js"></script>
+  <script src="audiobook.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

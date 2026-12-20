@@ -53,6 +53,7 @@
   ];
 
   const FLASHCARDS = Array.isArray(window.EPFO_FLASHCARDS) ? window.EPFO_FLASHCARDS : [];
+  const AUDIO_CHAPTERS = Array.isArray(window.EPFO_AUDIOBOOK) ? window.EPFO_AUDIOBOOK : [];
 
   const loadState = () => {
     try {
@@ -115,6 +116,9 @@
       pageTitle = blk === "all" ? "120-Q Predicted Mock" : `Mock: ${blk.toUpperCase()}`;
     } else if (activeTab === "cram") {
       pageTitle = fcActiveCat === "All" ? "88 Flashcards & Search" : `Cards: ${fcActiveCat}`;
+    } else if (activeTab === "audio") {
+      const ch = AUDIO_CHAPTERS.find(c => c.id === activeAudioId) || AUDIO_CHAPTERS[0];
+      pageTitle = ch ? `🎧 ${ch.title}` : "🎧 Audiobook";
     }
     const fullTitle = `${pageTitle} | EPFO APFC 2026`;
     document.title = fullTitle;
@@ -135,6 +139,8 @@
       url = buildUrl({ tab: "mock", block: blk !== "all" ? blk : "" });
     } else if (activeTab === "cram") {
       url = buildUrl({ tab: "cram", fc: fcActiveCat !== "All" ? fcActiveCat : "" });
+    } else if (activeTab === "audio") {
+      url = buildUrl({ tab: "audio", ch: activeAudioId || "ch1" });
     }
     try {
       if (push) history.pushState(null, "", url);
@@ -1107,6 +1113,116 @@
     }, 200);
   });
 
+  // ==================== AUDIOBOOK PLAYER ====================
+  let activeAudioId = state.activeAudioId || (AUDIO_CHAPTERS[0] && AUDIO_CHAPTERS[0].id) || "ch1";
+  let audioRate = state.audioRate || 1.0;
+
+  const renderAudioPills = () => {
+    const wrap = document.getElementById("audio-chapter-pills");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    AUDIO_CHAPTERS.forEach(ch => {
+      const a = document.createElement("a");
+      a.className = `doc-pill ${activeAudioId === ch.id ? "active" : ""}`;
+      a.textContent = ch.title;
+      a.href = buildUrl({ tab: "audio", ch: ch.id });
+      a.addEventListener("click", (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        loadAudioChapter(ch.id, true, true);
+      });
+      wrap.appendChild(a);
+    });
+  };
+
+  const updateSpeedButtons = () => {
+    document.querySelectorAll("#audio-speed-pills button").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.rate) === Number(audioRate));
+    });
+  };
+
+  const loadAudioChapter = (chId, autoPlay = false, pushHistory = false) => {
+    if (!AUDIO_CHAPTERS.length) return;
+    const idx = AUDIO_CHAPTERS.findIndex(c => c.id === chId);
+    const ch = idx >= 0 ? AUDIO_CHAPTERS[idx] : AUDIO_CHAPTERS[0];
+    activeAudioId = ch.id;
+    state.activeAudioId = ch.id;
+    saveState();
+    renderAudioPills();
+
+    document.getElementById("audio-cat-badge").textContent = ch.cat;
+    document.getElementById("audio-title").textContent = ch.title;
+    document.getElementById("audio-transcript").textContent = ch.script;
+
+    const player = document.getElementById("audio-player");
+    if (player.getAttribute("data-ch") !== ch.id) {
+      player.setAttribute("data-ch", ch.id);
+      player.src = ch.src;
+      player.playbackRate = audioRate;
+    }
+    if (autoPlay) player.play().catch(() => {});
+
+    if ("mediaSession" in navigator) {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: ch.title,
+          artist: "EPFO APFC 2026 Audiobook",
+          album: ch.cat
+        });
+        navigator.mediaSession.setActionHandler("previoustrack", () => stepAudio(-1));
+        navigator.mediaSession.setActionHandler("nexttrack", () => stepAudio(1));
+      } catch (_) {}
+    }
+
+    if (activeTab === "audio") syncUrlAndMeta(pushHistory);
+  };
+
+  const stepAudio = (delta) => {
+    if (!AUDIO_CHAPTERS.length) return;
+    const idx = AUDIO_CHAPTERS.findIndex(c => c.id === activeAudioId);
+    const nextIdx = (idx + delta + AUDIO_CHAPTERS.length) % AUDIO_CHAPTERS.length;
+    loadAudioChapter(AUDIO_CHAPTERS[nextIdx].id, true, true);
+  };
+
+  document.querySelectorAll("#audio-speed-pills button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      audioRate = Number(btn.dataset.rate) || 1;
+      state.audioRate = audioRate;
+      saveState();
+      document.getElementById("audio-player").playbackRate = audioRate;
+      updateSpeedButtons();
+    });
+  });
+
+  document.getElementById("audio-prev-btn")?.addEventListener("click", () => stepAudio(-1));
+  document.getElementById("audio-next-btn")?.addEventListener("click", () => stepAudio(1));
+  document.getElementById("audio-player")?.addEventListener("ended", () => {
+    if (document.getElementById("audio-autoplay")?.checked) {
+      const idx = AUDIO_CHAPTERS.findIndex(c => c.id === activeAudioId);
+      if (idx >= 0 && idx + 1 < AUDIO_CHAPTERS.length) stepAudio(1);
+    }
+  });
+
+  document.getElementById("audio-tts-fallback")?.addEventListener("click", (e) => {
+    if (!("speechSynthesis" in window)) {
+      alert("Browser speech synthesis not supported here.");
+      return;
+    }
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      e.target.textContent = "🔊 Browser Voice Fallback";
+      return;
+    }
+    const ch = AUDIO_CHAPTERS.find(c => c.id === activeAudioId) || AUDIO_CHAPTERS[0];
+    if (!ch) return;
+    const u = new SpeechSynthesisUtterance(ch.script);
+    u.lang = "en-IN";
+    u.rate = Math.min(1.5, audioRate);
+    u.onend = () => { e.target.textContent = "🔊 Browser Voice Fallback"; };
+    window.speechSynthesis.speak(u);
+    e.target.textContent = "⏹ Stop Voice";
+  });
+
   // Boot & Route Hydration from URL Query Params
   const applyRouteFromUrl = () => {
     const sp = new URLSearchParams(window.location.search);
@@ -1116,6 +1232,7 @@
     const pageParam = parseInt(sp.get("page") || "1", 10) || 1;
     const blockParam = sp.get("block");
     const fcParam = sp.get("fc");
+    const chParam = sp.get("ch");
     const targetHash = window.location.hash || "";
 
     if (docParam) state.activeDoc = docPathFromId(docParam);
@@ -1125,13 +1242,16 @@
       if (sel && Array.from(sel.options).some(o => o.value === blockParam)) sel.value = blockParam;
     }
     if (fcParam) fcActiveCat = fcParam;
+    if (chParam) activeAudioId = chParam;
 
     renderTracker();
     renderMdPills();
     renderPdfPills();
     renderFlashcards();
+    updateSpeedButtons();
+    loadAudioChapter(activeAudioId, false, false);
 
-    const validTabs = ["tracker", "reader", "pdf", "mock", "cram"];
+    const validTabs = ["tracker", "reader", "pdf", "mock", "cram", "audio"];
     if (t && validTabs.includes(t)) {
       switchTab(t, { skipUrl: true, targetHash, targetPage: pageParam });
       if (t === "reader" && mdCache[state.activeDoc]) loadMarkdownDoc(state.activeDoc, "", targetHash);

@@ -736,6 +736,37 @@ mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3p
   margin-top: 12px;
 }
 
+.audio-player-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+}
+.audio-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.speed-pills, .audio-nav-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.speed-pills .btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.audio-transcript {
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-line;
+  color: var(--text);
+}
+
 /* Mobile Bottom Nav */
 .bottom-nav {
   position: fixed;
@@ -746,8 +777,8 @@ mark.hl { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3p
   background: var(--surface);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
 }
 .bnav-btn {
   display: flex;
