@@ -83,6 +83,66 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
   };
 
+  // URL Deep-Linking & Dynamic Tab Title / Meta Helper
+  let activeTab = "tracker";
+  let activeSectionTitle = "";
+  const isPlainClick = (e) => !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
+  const docIdFromPath = (p) => (STUDY_DOCS.find(d => d.path === p) || STUDY_DOCS[0]).id;
+  const docPathFromId = (id) => (STUDY_DOCS.find(d => d.id === id || d.path === id) || STUDY_DOCS[0]).path;
+  const pdfIdFromPath = (p) => (PDF_DOCS.find(d => d.path === p) || PDF_DOCS[0]).id;
+  const pdfPathFromId = (id) => (PDF_DOCS.find(d => d.id === id || d.path === id) || PDF_DOCS[0]).path;
+
+  const buildUrl = (paramsObj, hashStr = "") => {
+    const u = new URL(window.location.href);
+    u.search = "";
+    Object.entries(paramsObj).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "") u.searchParams.set(k, String(v));
+    });
+    u.hash = hashStr ? (hashStr.startsWith("#") ? hashStr : `#${hashStr}`) : "";
+    return u.pathname + u.search + u.hash;
+  };
+
+  const updateMetaTitle = () => {
+    let pageTitle = "Tracker & Countdown";
+    if (activeTab === "reader") {
+      const d = STUDY_DOCS.find(x => x.path === state.activeDoc) || STUDY_DOCS[0];
+      pageTitle = activeSectionTitle ? `${activeSectionTitle} · ${d.short}` : d.title;
+    } else if (activeTab === "pdf") {
+      const p = PDF_DOCS.find(x => x.path === state.activePdf) || PDF_DOCS[0];
+      pageTitle = `PDF: ${p.title}${pdfPageNum > 1 ? ` (p.${pdfPageNum})` : ""}`;
+    } else if (activeTab === "mock") {
+      const blk = document.getElementById("mock-block-filter")?.value || "all";
+      pageTitle = blk === "all" ? "120-Q Predicted Mock" : `Mock: ${blk.toUpperCase()}`;
+    } else if (activeTab === "cram") {
+      pageTitle = fcActiveCat === "All" ? "88 Flashcards & Search" : `Cards: ${fcActiveCat}`;
+    }
+    const fullTitle = `${pageTitle} | EPFO APFC 2026`;
+    document.title = fullTitle;
+    ['meta[name="title"]', 'meta[property="og:title"]', 'meta[name="twitter:title"]', 'meta[name="apple-mobile-web-app-title"]'].forEach(sel => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute("content", fullTitle);
+    });
+  };
+
+  const syncUrlAndMeta = (push = false, hashStr = window.location.hash) => {
+    let url = buildUrl({ tab: activeTab });
+    if (activeTab === "reader") {
+      url = buildUrl({ tab: "reader", doc: docIdFromPath(state.activeDoc) }, hashStr);
+    } else if (activeTab === "pdf") {
+      url = buildUrl({ tab: "pdf", pdf: pdfIdFromPath(state.activePdf), page: pdfPageNum > 1 ? pdfPageNum : "" });
+    } else if (activeTab === "mock") {
+      const blk = document.getElementById("mock-block-filter")?.value || "all";
+      url = buildUrl({ tab: "mock", block: blk !== "all" ? blk : "" });
+    } else if (activeTab === "cram") {
+      url = buildUrl({ tab: "cram", fc: fcActiveCat !== "All" ? fcActiveCat : "" });
+    }
+    try {
+      if (push) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
+    } catch (_) {}
+    updateMetaTitle();
+  };
+
   // Theme & Font
   const themes = ["dark", "light", "sepia"];
   const applyTheme = () => {
@@ -99,24 +159,33 @@
   });
 
   // Tab Navigation
-  const switchTab = (tabName) => {
+  const switchTab = (tabName, opts = {}) => {
+    activeTab = tabName;
+    if (tabName !== "reader") activeSectionTitle = "";
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
     document.querySelectorAll(".nav-btn, .bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-    if (tabName === "reader" && !mdCache[state.activeDoc]) loadMarkdownDoc(state.activeDoc);
-    if (tabName === "pdf" && !pdfLoadedOnce) loadPdfDoc(state.activePdf);
+    if (tabName === "reader" && !mdCache[state.activeDoc]) loadMarkdownDoc(state.activeDoc, "", opts.targetHash || "");
+    if (tabName === "pdf" && !pdfLoadedOnce) loadPdfDoc(state.activePdf, opts.targetPage || 1);
     if (tabName === "mock" && mockQuestions.length === 0) initMock();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    if (!opts.skipUrl) syncUrlAndMeta(!!opts.push, opts.targetHash || "");
+    if (!opts.targetHash) window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   document.querySelectorAll("[data-tab]").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    btn.addEventListener("click", (e) => {
+      if (btn.tagName === "A" && !isPlainClick(e)) return;
+      e.preventDefault();
+      switchTab(btn.dataset.tab, { push: true });
+    });
   });
 
   document.querySelectorAll("[data-jump-tab]").forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      if (btn.tagName === "A" && !isPlainClick(e)) return;
+      e.preventDefault();
       if (btn.dataset.doc) state.activeDoc = btn.dataset.doc;
       saveState();
-      switchTab(btn.dataset.jumpTab);
+      switchTab(btn.dataset.jumpTab, { push: true });
       if (btn.dataset.doc) loadMarkdownDoc(btn.dataset.doc);
     });
   });
@@ -166,19 +235,22 @@
       const st = state.heads[h.id] || 0;
       const card = document.createElement("div");
       card.className = "head-card";
+      const docUrl = buildUrl({ tab: "reader", doc: docIdFromPath(h.doc) });
       card.innerHTML = `
         <div class="head-top">
           <span class="head-title">${h.name}</span>
-          <button class="task-link" type="button">Study ↗</button>
+          <a class="task-link" href="${docUrl}">Study ↗</a>
         </div>
         <div class="head-wt">${h.weight}</div>
         <span class="status-badge status-${st}">${statusLabels[st]}</span>
       `;
       card.querySelector(".task-link").addEventListener("click", (e) => {
         e.stopPropagation();
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
         state.activeDoc = h.doc;
         saveState();
-        switchTab("reader");
+        switchTab("reader", { push: true });
         loadMarkdownDoc(h.doc);
       });
       card.addEventListener("click", () => {
@@ -216,15 +288,20 @@
         row.appendChild(span);
 
         if (item.doc || item.pdf || item.tab) {
-          const jump = document.createElement("button");
-          jump.type = "button";
+          const jump = document.createElement("a");
           jump.className = "task-link";
           jump.textContent = "Open ↗";
+          jump.href = item.doc
+            ? buildUrl({ tab: "reader", doc: docIdFromPath(item.doc) })
+            : item.pdf
+            ? buildUrl({ tab: "pdf", pdf: pdfIdFromPath(item.pdf) })
+            : buildUrl({ tab: item.tab });
           jump.addEventListener("click", (e) => {
+            if (!isPlainClick(e)) return;
             e.preventDefault();
-            if (item.doc) { state.activeDoc = item.doc; saveState(); switchTab("reader"); loadMarkdownDoc(item.doc); }
-            else if (item.pdf) { state.activePdf = item.pdf; saveState(); switchTab("pdf"); loadPdfDoc(item.pdf); }
-            else if (item.tab) { switchTab(item.tab); }
+            if (item.doc) { state.activeDoc = item.doc; saveState(); switchTab("reader", { push: true }); loadMarkdownDoc(item.doc); }
+            else if (item.pdf) { state.activePdf = item.pdf; saveState(); switchTab("pdf", { push: true }); loadPdfDoc(item.pdf); }
+            else if (item.tab) { switchTab(item.tab, { push: true }); }
           });
           row.appendChild(jump);
         }
@@ -288,10 +365,16 @@
     const wrap = document.getElementById("md-doc-pills");
     wrap.innerHTML = "";
     STUDY_DOCS.forEach(d => {
-      const btn = document.createElement("button");
+      const btn = document.createElement("a");
       btn.className = `doc-pill ${state.activeDoc === d.path ? "active" : ""} ${state.docsRead[d.path] ? "completed" : ""}`;
       btn.textContent = d.short;
-      btn.addEventListener("click", () => loadMarkdownDoc(d.path));
+      btn.href = buildUrl({ tab: "reader", doc: d.id });
+      btn.addEventListener("click", (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        activeSectionTitle = "";
+        loadMarkdownDoc(d.path, "", "", true);
+      });
       wrap.appendChild(btn);
     });
   };
@@ -334,13 +417,19 @@
     // Build TOC
     const tocList = document.getElementById("md-toc-list");
     tocList.innerHTML = "";
+    const curDocId = docIdFromPath(state.activeDoc);
     container.querySelectorAll("h1, h2, h3").forEach((h, i) => {
       const id = `sec-${i}`;
       h.id = id;
-      const item = document.createElement("button");
+      const item = document.createElement("a");
       item.className = `toc-item toc-${h.tagName.toLowerCase()}`;
       item.textContent = h.textContent;
-      item.addEventListener("click", () => {
+      item.href = buildUrl({ tab: "reader", doc: curDocId }, `#${id}`);
+      item.addEventListener("click", (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        activeSectionTitle = h.textContent.trim();
+        syncUrlAndMeta(true, `#${id}`);
         h.scrollIntoView({ behavior: "smooth", block: "start" });
         document.getElementById("md-toc-drawer").classList.remove("open");
       });
@@ -384,7 +473,7 @@
     }
   };
 
-  const loadMarkdownDoc = async (path, searchAfter = "") => {
+  const loadMarkdownDoc = async (path, searchAfter = "", targetHash = "", pushHistory = false) => {
     state.activeDoc = path;
     saveState();
     renderMdPills();
@@ -405,6 +494,14 @@
     }
     const q = searchAfter || document.getElementById("md-filter-input").value;
     renderMarkdownText(mdCache[path], q);
+    if (targetHash) {
+      const el = document.getElementById(targetHash.replace(/^#/, ""));
+      if (el) {
+        activeSectionTitle = el.textContent.trim();
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
+    }
+    if (activeTab === "reader") syncUrlAndMeta(pushHistory, targetHash);
   };
 
   document.getElementById("toc-toggle-btn").addEventListener("click", () => {
@@ -460,10 +557,15 @@
     const wrap = document.getElementById("pdf-doc-pills");
     wrap.innerHTML = "";
     PDF_DOCS.forEach(p => {
-      const btn = document.createElement("button");
+      const btn = document.createElement("a");
       btn.className = `doc-pill ${state.activePdf === p.path ? "active" : ""} ${state.pdfsSolved[p.path] ? "completed" : ""}`;
       btn.textContent = p.title;
-      btn.addEventListener("click", () => loadPdfDoc(p.path));
+      btn.href = buildUrl({ tab: "pdf", pdf: p.id });
+      btn.addEventListener("click", (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        loadPdfDoc(p.path, 1, true);
+      });
       wrap.appendChild(btn);
     });
   };
@@ -490,6 +592,7 @@
       await page.render({ canvasContext: ctx, viewport }).promise;
       document.getElementById("pdf-page-num").value = num;
       document.getElementById("pdf-status").textContent = `Showing page ${num} of ${currentPdfDoc.numPages}`;
+      if (activeTab === "pdf") syncUrlAndMeta(false);
     } catch (err) {
       document.getElementById("pdf-status").textContent = `Render error: ${err.message}. Use "Open / Download" above.`;
     }
@@ -509,7 +612,7 @@
     else renderPdfPage(bounded);
   };
 
-  const loadPdfDoc = async (path) => {
+  const loadPdfDoc = async (path, initialPage = 1, pushHistory = false) => {
     pdfLoadedOnce = true;
     state.activePdf = path;
     saveState();
@@ -526,9 +629,10 @@
       const task = window.pdfjsLib.getDocument(path);
       currentPdfDoc = await task.promise;
       document.getElementById("pdf-page-count").textContent = currentPdfDoc.numPages;
-      pdfPageNum = 1;
+      pdfPageNum = Math.max(1, Math.min(currentPdfDoc.numPages, initialPage || 1));
       pdfScale = null;
-      renderPdfPage(1);
+      if (activeTab === "pdf") syncUrlAndMeta(pushHistory);
+      renderPdfPage(pdfPageNum);
     } catch (err) {
       document.getElementById("pdf-status").textContent = `Could not load ${path} (${err.message}). Try "Open / Download".`;
     }
@@ -763,7 +867,10 @@
   };
 
   document.getElementById("mock-mode-select").addEventListener("change", renderMock);
-  document.getElementById("mock-block-filter").addEventListener("change", renderMock);
+  document.getElementById("mock-block-filter").addEventListener("change", () => {
+    if (activeTab === "mock") syncUrlAndMeta(true);
+    renderMock();
+  });
 
   document.getElementById("mock-timer-btn").addEventListener("click", (e) => {
     if (mockTimerInterval) {
@@ -844,13 +951,17 @@
     const pillsEl = document.getElementById("fc-cat-pills");
     pillsEl.innerHTML = "";
     cats.forEach(cat => {
-      const btn = document.createElement("button");
+      const btn = document.createElement("a");
       btn.className = `doc-pill ${fcActiveCat === cat ? "active" : ""}`;
       const count = cat === "All" ? FLASHCARDS.length : cat === "Need Review" ? FLASHCARDS.length - masteredCount : FLASHCARDS.filter(c => c.cat === cat).length;
       btn.textContent = `${cat} (${count})`;
-      btn.addEventListener("click", () => {
+      btn.href = buildUrl({ tab: "cram", fc: cat !== "All" ? cat : "" });
+      btn.addEventListener("click", (e) => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
         fcActiveCat = cat;
         fcIndex = 0;
+        if (activeTab === "cram") syncUrlAndMeta(true);
         renderFlashcards();
       });
       pillsEl.appendChild(btn);
@@ -996,9 +1107,41 @@
     }, 200);
   });
 
-  // Boot
-  renderTracker();
-  renderMdPills();
-  renderPdfPills();
-  renderFlashcards();
+  // Boot & Route Hydration from URL Query Params
+  const applyRouteFromUrl = () => {
+    const sp = new URLSearchParams(window.location.search);
+    const t = sp.get("tab");
+    const docParam = sp.get("doc");
+    const pdfParam = sp.get("pdf");
+    const pageParam = parseInt(sp.get("page") || "1", 10) || 1;
+    const blockParam = sp.get("block");
+    const fcParam = sp.get("fc");
+    const targetHash = window.location.hash || "";
+
+    if (docParam) state.activeDoc = docPathFromId(docParam);
+    if (pdfParam) state.activePdf = pdfPathFromId(pdfParam);
+    if (blockParam) {
+      const sel = document.getElementById("mock-block-filter");
+      if (sel && Array.from(sel.options).some(o => o.value === blockParam)) sel.value = blockParam;
+    }
+    if (fcParam) fcActiveCat = fcParam;
+
+    renderTracker();
+    renderMdPills();
+    renderPdfPills();
+    renderFlashcards();
+
+    const validTabs = ["tracker", "reader", "pdf", "mock", "cram"];
+    if (t && validTabs.includes(t)) {
+      switchTab(t, { skipUrl: true, targetHash, targetPage: pageParam });
+      if (t === "reader" && mdCache[state.activeDoc]) loadMarkdownDoc(state.activeDoc, "", targetHash);
+      if (t === "pdf" && pdfLoadedOnce) loadPdfDoc(state.activePdf, pageParam);
+      syncUrlAndMeta(false, targetHash);
+    } else {
+      syncUrlAndMeta(false, "");
+    }
+  };
+
+  window.addEventListener("popstate", applyRouteFromUrl);
+  applyRouteFromUrl();
 })();

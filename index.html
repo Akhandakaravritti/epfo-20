@@ -4,7 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <title>EPFO APFC 2026 — Study Tracker, MD/PDF Reader & 120-Q Mock</title>
+  <meta name="title" content="Tracker &amp; Countdown | EPFO APFC 2026" />
+  <meta name="description" content="UPSC EPFO APFC 2026 self-contained study portal: 4-day tracker, plain-English guides, inline PDF PYQ reader, 120-Q predicted mock, and 88 interactive flashcards." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EPFO APFC 2026" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EPFO APFC 2026 — Study Tracker, Notes, PDFs & 120-Q Mock" />
+  <meta property="og:description" content="Mobile & desktop study portal for UPSC EPFO APFC (20 Dec 2026): Labour Codes, Accountancy, Polity, Budget 2026, PYQs, and Flashcards." />
+  <meta name="twitter:title" content="EPFO APFC 2026 — Study Tracker, Notes, PDFs & 120-Q Mock" />
+  <title>Tracker &amp; Countdown | EPFO APFC 2026</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='54' fill='%23ffffff'%3EEPFO%3C/text%3E%3C/svg%3E" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EEPFO%3C/text%3E%3C/svg%3E" />
 
   <!-- Markdown, Sanitizer, KaTeX & PDF.js (CDNs with graceful fallbacks in app.js) -->
@@ -24,11 +34,11 @@
       </div>
 
       <nav class="desktop-nav" aria-label="Main sections">
-        <button class="nav-btn active" data-tab="tracker">Tracker</button>
-        <button class="nav-btn" data-tab="reader">MD Reader</button>
-        <button class="nav-btn" data-tab="pdf">PDF Reader</button>
-        <button class="nav-btn" data-tab="mock">120-Q Mock</button>
-        <button class="nav-btn" data-tab="cram">Flashcards &amp; Search</button>
+        <a class="nav-btn active" data-tab="tracker" href="?tab=tracker">Tracker</a>
+        <a class="nav-btn" data-tab="reader" href="?tab=reader">MD Reader</a>
+        <a class="nav-btn" data-tab="pdf" href="?tab=pdf">PDF Reader</a>
+        <a class="nav-btn" data-tab="mock" href="?tab=mock">120-Q Mock</a>
+        <a class="nav-btn" data-tab="cram" href="?tab=cram">Flashcards &amp; Search</a>
       </nav>
 
       <div class="topbar-actions">
@@ -71,8 +81,8 @@
               </div>
             </div>
             <div class="quick-actions">
-              <button class="btn btn-primary" data-jump-tab="reader" data-doc="study-pack/01-LABOUR-CODES-EPFO-2026-CRAM.md">Open Labour Codes Cram</button>
-              <button class="btn btn-secondary" data-jump-tab="mock">Start 120-Q Predicted Mock</button>
+              <a class="btn btn-primary" data-jump-tab="reader" data-doc="study-pack/01-LABOUR-CODES-EPFO-2026-CRAM.md" href="?tab=reader&doc=01">Open Labour Codes Cram</a>
+              <a class="btn btn-secondary" data-jump-tab="mock" href="?tab=mock">Start 120-Q Predicted Mock</a>
               <button class="btn btn-ghost" id="export-progress-btn">Export Backup</button>
               <label class="btn btn-ghost file-label">Import Backup<input type="file" id="import-progress-input" accept="application/json" hidden /></label>
             </div>
@@ -285,11 +295,11 @@
 
     <!-- Mobile Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Mobile navigation">
-      <button class="bnav-btn active" data-tab="tracker"><span>📋</span><small>Tracker</small></button>
-      <button class="bnav-btn" data-tab="reader"><span>📖</span><small>Notes</small></button>
-      <button class="bnav-btn" data-tab="pdf"><span>📄</span><small>PDFs</small></button>
-      <button class="bnav-btn" data-tab="mock"><span>📝</span><small>Mock</small></button>
-      <button class="bnav-btn" data-tab="cram"><span>⚡</span><small>Cards</small></button>
+      <a class="bnav-btn active" data-tab="tracker" href="?tab=tracker"><span>📋</span><small>Tracker</small></a>
+      <a class="bnav-btn" data-tab="reader" href="?tab=reader"><span>📖</span><small>Notes</small></a>
+      <a class="bnav-btn" data-tab="pdf" href="?tab=pdf"><span>📄</span><small>PDFs</small></a>
+      <a class="bnav-btn" data-tab="mock" href="?tab=mock"><span>📝</span><small>Mock</small></a>
+      <a class="bnav-btn" data-tab="cram" href="?tab=cram"><span>⚡</span><small>Cards</small></a>
     </nav>
   </div>
 
